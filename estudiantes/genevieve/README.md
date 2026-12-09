@@ -7,21 +7,20 @@ Un agente de estrategia creativa para artistas independientes. Mira su obra (fot
 
 ## Cómo correrlo
 
+**La demo es la PWA desplegada: <https://meetgenevieve.com>.** No hace falta instalar nada.
+
+1. Abre <https://meetgenevieve.com> en el celular. En el iPhone: Compartir → «Agregar a pantalla de inicio»; en Android: menú → «Instalar app».
+2. Escribe tu correo en «Entrar»: llega un enlace de un solo uso, sin contraseñas. Es un piloto con lista de espera: un correo nuevo pide acceso y entra cuando lo aprobamos (escríbenos o pídelo en la presentación).
+3. Crea tu perfil (con al menos un límite) y sube fotos, videos o música a la biblioteca.
+4. Conecta tu clave de OpenRouter (hay modelos gratuitos) y pídele algo a Genevieve en «Pedir». Su propuesta queda pendiente hasta que tú la apruebes.
+
+La imagen de Docker es la misma que corre en el servidor (AWS, `us-east-2`, detrás de Caddy con HTTPS):
+
 ```bash
-docker compose up --build
+docker build -t genevieve .
 ```
 
-Luego:
-
-1. Abre <http://localhost:8000> y escribe cualquier correo en «Entrar».
-2. En modo local no se manda correo: el enlace para entrar aparece en el registro de la web.
-
-   ```bash
-   docker compose logs web | grep -o 'http://localhost:8000/entrar/enlace[^ ]*' | tail -1
-   ```
-
-3. Crea tu perfil (con al menos un límite) y sube material en la biblioteca.
-4. Para que Genevieve conteste, conecta una clave de OpenRouter en «Ajustes» (hay modelos gratuitos). Sin clave, todo lo demás funciona: biblioteca, perfil, fuentes web, calendario base.
+El despliegue completo (Caddy, copias cifradas y una celda por artista) está en `docker-compose.yml`, y la guía paso a paso en `docs/GENEVIEVE_DESPLIEGUE.md`.
 
 Para correr las pruebas sin Docker (Python 3.11+):
 
