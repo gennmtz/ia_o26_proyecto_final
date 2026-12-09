@@ -33,6 +33,7 @@ python3.11 -m venv .venv
 ## Datos y modelos
 
 - **No hay datos de personas reales en el repositorio.** Las pruebas usan datos sintéticos (`data/synthetic/`) y un modelo falso, así que no gastan ninguna clave.
+- **Por qué los datos sintéticos son necesarios:** en la demo, Genevieve trabaja con datos reales: el material, el perfil y las métricas que cada artista sube a su cuenta, que viven solo en el servidor, cifrados y en la celda de esa artista. Esos datos no se pueden publicar, porque son obra y datos personales de otras personas y el repositorio es público. Los perfiles sintéticos solo sirven para que las pruebas y el experimento 2 × 2 sean reproducibles: mismos perfiles, mismos límites y mismo resultado esperado, cualquiera que los corra.
 - **El modelo de lenguaje no se entrena ni se descarga:** cada artista conecta su propia clave de OpenRouter, que se guarda cifrada.
 - Los subtítulos usan Whisper local (`faster-whisper`), que se descarga al construir la imagen.
 
